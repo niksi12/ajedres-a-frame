@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Tablero de Ajedrez en A-Frame</title>
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+</head>
+
+<body>
+    <a-scene>
+        <!-- Cámara -->
+        <a-entity position="0 10 15" rotation="-60 0 0">
+            <a-camera></a-camera>
+        </a-entity>
+
+        <!-- Luz -->
+        <a-light type="ambient" color="#ffffff"></a-light>
+        <a-light type="directional" position="0 10 5" intensity="0.5"></a-light>
+
+        <!-- Tablero de ajedrez -->
+        <a-entity id="tablero">
+            <!-- Casillas -->
+            <script>
+                AFRAME.registerComponent('crear-tablero', {
+                    init: function() {
+                        const tablero = this.el;
+                        const size = 1;
+                        for (let x = 0; x < 8; x++) {
+                            for (let z = 0; z < 8; z++) {
+                                const color = (x + z) % 2 === 0 ? '#ffffff' : '#000000';
+                                const casilla = document.createElement('a-box');
+                                casilla.setAttribute('position', `${x * size} 0 ${z * size}`);
+                                casilla.setAttribute('width', size);
+                                casilla.setAttribute('height', 0.1);
+                                casilla.setAttribute('depth', size);
+                                casilla.setAttribute('color', color);
+                                tablero.appendChild(casilla);
+                            }
+                        }
+                    }
+                });
+            </script>
+            <a-entity crear-tablero></a-entity>
+        </a-entity>
+
+        <!-- Fichas simples (peones) -->
+        <a-entity id="fichas">
+            <!-- Peones blancos -->
+            <a-sphere color="#dddddd" radius="0.3" position="0 0.3 1"></a-sphere>
+            <a-sphere color="#dddddd" radius="0.3" position="1 0.3 1"></a-sphere>
+            <!-- Peones negros -->
+            <a-sphere color="#222222" radius="0.3" position="0 0.3 6"></a-sphere>
+            <a-sphere color="#222222" radius="0.3" position="1 0.3 6"></a-sphere>
+            <!-- Torres -->
+            <a-cylinder color="#dddddd" radius="0.3" height="0.6" position="0 0.3 0"></a-cylinder>
+            <a-cylinder color="#222222" radius="0.3" height="0.6" position="0 0.3 7"></a-cylinder>
+        </a-entity>
+    </a-scene>
+</body>
+
+</html>
